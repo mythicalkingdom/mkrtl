@@ -1,0 +1,4 @@
+build/
+*.ppu
+*.o
+__pycache__/
