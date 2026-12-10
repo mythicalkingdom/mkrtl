@@ -10,6 +10,9 @@ Free Pascal 3.2.2, Linux first, Windows kept working.  GPL-3.0-or-later.
 | MKFile, MKFFile | **all** file and folder calls (`mf...`), locks, file with a name that the case does not matter for |
 | MKSock | sockets (Unix and Winsock) |
 | MKJsonSafe | safe reading of JSON |
+| MKFdIO | reading, writing and waiting on a descriptor (socket, pipe, pty, console) and the terminal modes; Linux and Windows |
+| MKSignal | what stops or nudges a long-running program (SIGTERM / SIGHUP; Ctrl-C and console close on Windows) |
+| Crc16, Crc32 | the CRCs of XMODEM / ZMODEM |
 | MKSha256 | SHA-256, HMAC-SHA-256, PBKDF2 (no other units) |
 | MKNet | addresses, connect and listen over IPv4 and IPv6 |
 | MKTlsLib, MKTls | OpenSSL loaded when wanted (nothing linked), TLS over an MKSock connection |
@@ -32,4 +35,4 @@ Arm64 Linux cross builds: `tools/arm64-fpc.sh [fpc options] src/Program.pas` (ru
 
 ## Tests
 
-`tests/run.sh`: builds and runs `foldtest`, `locktest`, `winfiletest`, `socktest`, `nettest` and `sha256test`, and runs `filecalls.py` on `src/`.
+`tests/run.sh`: builds and runs `foldtest`, `locktest`, `winfiletest`, `socktest`, `nettest`, `sha256test` and `crctest`, and runs `filecalls.py` on `src/`.
