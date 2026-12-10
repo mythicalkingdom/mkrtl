@@ -1,0 +1,35 @@
+name: Tests
+
+# tests/run.sh: the units alone (strings and files, sockets and IPv6 on the loopback, SHA-256 and CRC vectors, the fold table, locking) and the check that every
+# file call goes through MKFile.  The projects that use mkrtl build against it with tools/check-consumers.sh (on the maintainer's machine).
+# NOTE: written 2026-12-10 and never run on a runner: the first run may show a test that needs something the runner has not.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free Pascal
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fpc fp-units-rtl fp-units-base fp-units-fcl fp-units-net python3
+          fpc -iV
+
+      - name: Run the tests
+        run: sh tests/run.sh 2>&1 | tee test-output.log
+
+      - name: Look for failures in the output
+        run: |
+          if grep -nE "^FAIL|failures: [1-9]|mkrtl: FAILED" test-output.log; then echo "::error::a test failed"; exit 1; fi
+          grep -q "^mkrtl: ok" test-output.log
