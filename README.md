@@ -10,6 +10,10 @@ Free Pascal 3.2.2, Linux first, Windows kept working.  GPL-3.0-or-later.
 | MKFile, MKFFile | **all** file and folder calls (`mf...`), locks, file with a name that the case does not matter for |
 | MKSock | sockets (Unix and Winsock) |
 | MKJsonSafe | safe reading of JSON |
+| MKSha256 | SHA-256, HMAC-SHA-256, PBKDF2 (no other units) |
+| MKNet | addresses, connect and listen over IPv4 and IPv6 |
+| MKTlsLib, MKTls | OpenSSL loaded when wanted (nothing linked), TLS over an MKSock connection |
+| MKHttp, MKFtp | a small HTTP/1.1 client (plain or TLS, bodies from and to files), an FTP client |
 | MKCp437, MKFold, MKSgr, MKExtColor | the terminal: CP437, folding Unicode to CP437, SGR, 256 / 24 bit colours |
 
 `src/MKB.Def` is the set of compiler switches every unit includes; `MKFoldTab.Inc` is generated (by `tools/gen-fold-table.py` in mk-fpc, which reads the glyph tables of the MKTerm web client).
@@ -27,4 +31,4 @@ Windows cross builds: `tools/winfpc.sh` (run in the project that is built; needs
 
 ## Tests
 
-`tests/run.sh`: builds and runs `foldtest`, `locktest` and `winfiletest`, and runs `filecalls.py` on `src/`.
+`tests/run.sh`: builds and runs `foldtest`, `locktest`, `winfiletest`, `socktest`, `nettest` and `sha256test`, and runs `filecalls.py` on `src/`.
