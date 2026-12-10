@@ -22,6 +22,7 @@ Free Pascal 3.2.2, Linux first, Windows kept working.  GPL-3.0-or-later.
 
 Build against a sibling checkout: `fpc -Fu../mkrtl/src -Fi../mkrtl/src ...`.  mk-fpc takes the path from `MKRTL` (default `../mkrtl`; a release has it as a git submodule).
 Windows cross builds: `tools/winfpc.sh` (run in the project that is built; needs `MK_WIN64_UNITS`).
+Arm64 Linux cross builds: `tools/arm64-fpc.sh [fpc options] src/Program.pas` (run in the project), or in a script `. "$MKRTL/tools/arm64-toolchain.sh"` and use `$CROSS`; the RTL and packages for aarch64 are built once into `A64` (`~/.local/share/fpc-a64linux`).
 
 ## Rules
 
