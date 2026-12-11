@@ -32,6 +32,12 @@ Arm64 Linux cross builds: `tools/arm64-fpc.sh [fpc options] src/Program.pas` (ru
 
 * **Layering:** a unit here uses only units here and the compiler's own.  mk-fpc's `tools/depmap.py --check` tests it.
 * Every file call goes through MKFile (`tests/filecalls.py`).
+* **Look in the family first.** Before adding a function, search mk-fpc and the sibling projects for one that exists.  Move it here (a renamed copy, as MKRun is of mk-fpc's MKProc, so that both can be used while a project changes over); do not write a second one.
+* **Only add.** Do not rename, re-sign or change the behaviour of anything a unit exports.  If a signature has to change, add a new routine and leave the old one.  A routine that exists for one project's conventions stays in that project.
+* A proposal that needs a unit that is still in mk-fpc (MKComAbs, MKPty ...) is cut down to the part that does not, or waits until that unit is here.
+* **Windows is kept working:** a new unit compiles for win64 (`tools/winfpc.sh`); say in the unit or the commit what has been run there and what has only been compiled.
+* **A new unit or routine comes with a test** in `tests/` and a line in `tests/run.sh`, and a row in the table above.
+* Projects take a change when they move their mkrtl checkout (submodule) forward; `tools/check-consumers.sh` is run first, and a project that fails to build is fixed or the change is changed, not left.
 * A change here is tested with `tests/run.sh` and then by building the programs that use it (`tools/check-consumers.sh`).
 
 ## Tests
